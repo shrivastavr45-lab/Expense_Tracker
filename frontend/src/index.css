@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { 
+    @apply bg-slate-50 text-slate-900 font-sans antialiased min-h-screen relative overflow-x-hidden; 
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(175,100%,77%,0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(253,16%,7%,0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(175,100%,77%,0.15) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700
+           text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-300
+           shadow-[0_4px_14px_0_rgba(20,184,166,0.39)] hover:shadow-[0_6px_20px_rgba(20,184,166,0.23)] hover:-translate-y-0.5
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none
+           flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-white/80 hover:bg-white backdrop-blur-md border border-slate-200/50
+           text-slate-700 font-medium px-5 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5
+           shadow-sm hover:shadow-md flex items-center justify-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white font-medium
+           px-5 py-2.5 rounded-xl transition-all duration-300 shadow-[0_4px_14px_0_rgba(225,29,72,0.39)] hover:shadow-[0_6px_20px_rgba(225,29,72,0.23)] hover:-translate-y-0.5
+           flex items-center justify-center gap-2;
+  }
+  
+  .card {
+    @apply bg-white/70 backdrop-blur-xl rounded-2xl border border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] hover:shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] transition-all duration-500;
+  }
+  .card-gradient {
+    @apply bg-gradient-to-br from-white/90 to-white/50 backdrop-blur-xl rounded-2xl border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  }
+  
+  .input {
+    @apply w-full bg-white/60 backdrop-blur-sm border border-slate-200/60 rounded-xl px-4 py-3 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500/50 focus:bg-white
+           transition-all duration-300 placeholder:text-slate-400 shadow-sm hover:border-slate-300;
+  }
+  
+  .label {
+    @apply block text-sm font-semibold text-slate-700 mb-1.5 ml-1;
+  }
+  
+  .badge-income {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-emerald-100/80 text-emerald-700 border border-emerald-200/50 backdrop-blur-sm shadow-sm;
+  }
+  .badge-expense {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-rose-100/80 text-rose-700 border border-rose-200/50 backdrop-blur-sm shadow-sm;
+  }
+
+  /* Glass Navbar/Sidebar */
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-lg border-slate-200/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
